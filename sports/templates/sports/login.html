@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{% static 'sports/css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'sports/css/font.css' %}">
+</head>
+<body>
+
+<div class="main-content">
+
+    <h2>Login</h2>
+
+    {% if request.GET.registered %}
+        <p class="success-msg">Registration successful! Please log in.</p>
+    {% endif %}
+
+    {% if message %}
+        <p class="error-msg">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter your username">
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="redirect-msg">
+        Don’t have an account?
+        <a href="{% url 'register' %}">Register</a>
+    </p>
+
+</div>
+
+</body>
+</html>

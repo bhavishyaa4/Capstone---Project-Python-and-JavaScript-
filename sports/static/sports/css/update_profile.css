@@ -1,0 +1,171 @@
+.main-content {
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 18px;
+  color: #e2e8f0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+form {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #111827;
+  box-sizing: border-box;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 10px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 16px;
+  font: inherit;
+  color: #1e293b;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(235, 37, 225, 0.85);
+}
+
+button {
+  margin-top: 18px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.2s;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #1e40af;
+  transform: scale(1.02);
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.image-container img {
+  object-fit: cover;
+  border-radius: 50%;
+  width: 150px;
+  height: 150px;
+  margin-top: 10px;
+  transition: transform 0.3s;
+}
+
+.image-container img:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+@media screen and (max-width: 1024px) {
+  .main-content {
+    padding: 25px;
+  }
+  h2 {
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  form {
+    padding: 25px;
+    max-width: 450px;
+  }
+  input,
+  select,
+  button {
+    font-size: 15px;
+    padding: 11px;
+  }
+  .image-container img {
+    width: 130px;
+    height: 130px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .main-content {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  form {
+    padding: 20px;
+    margin-top: 16px;
+    max-width: 100%;
+  }
+  input,
+  select,
+  button {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .image-container img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  form {
+    margin-top: 16px;
+    padding: 15px;
+  }
+  input,
+  select,
+  button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .image-container img {
+    width: 100px;
+    height: 100px;
+  }
+}

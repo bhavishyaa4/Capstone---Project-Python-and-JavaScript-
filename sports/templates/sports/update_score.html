@@ -1,0 +1,46 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+
+{% block title %}Update Score{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/update_score.css' %}">
+{% endblock %}
+
+{% block body %}
+<h2>Update Score</h2>
+
+{% if message %}
+    <p class="error-msg">{{ message }}</p>
+{% endif %}
+
+<div class="form-card">
+    <div class="sport-header 
+        {% if match.sport == 'Football' %}football-bg
+        {% elif match.sport == 'Basketball' %}basketball-bg
+        {% elif match.sport == 'Cricket' %}cricket-bg
+        {% else %}other-bg
+        {% endif %}">
+        {{ match.team_a_text }} vs {{ match.team_b_text }} - 
+        {% if match.sport == "Other" and match.custom_sport %}
+            {{ match.custom_sport }}
+        {% else %}
+            {{ match.sport }}
+        {% endif %}
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>{{ match.team_a }} Score</label>
+        <input type="text" name="score_a" value="{{ match.score_a_text }}">
+
+        <label>{{ match.team_b }} Score</label>
+        <input type="text" name="score_b" value="{{ match.score_b_text }}">
+
+        <button type="submit" class="update-btn">Update Score</button>
+    </form>
+
+    <a href="{% url 'index' %}" class="back-btn">Back to Match List</a>
+</div>
+{% endblock %}

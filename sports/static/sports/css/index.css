@@ -1,0 +1,203 @@
+.main-content {
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  min-height: 100vh;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #f1f5f9;
+  box-sizing: border-box;
+}
+
+.main-content h2 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #e2e8f0;
+  text-align: center;
+  width: 100%;
+}
+
+.welcome-msg {
+  margin-bottom: 25px;
+  font-size: 18px;
+  color: #cbd5e1;
+  text-align: center;
+  width: 100%;
+}
+
+.sport-title {
+  width: 100%;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #e2e8f0;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 5px;
+  text-align: left;
+}
+
+.matches-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 30px;
+}
+
+.match-card {
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 240px;
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+  width: 100%;
+}
+
+.match-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.teams {
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.teams .team {
+  white-space: nowrap;
+}
+
+.teams .vs {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.score-date,
+.match-date {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.winner {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #24fb2b;
+}
+
+.no-match {
+  font-size: 16px;
+  color: #cbd5e1;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+  .matches-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .sport-title {
+    font-size: 24px;
+  }
+
+  .main-content h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .matches-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .match-card {
+    padding: 18px;
+    min-height: 200px;
+  }
+
+  .teams {
+    font-size: 16px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .score-date,
+  .match-date {
+    font-size: 13px;
+  }
+
+  .winner {
+    font-size: 15px;
+  }
+
+  .sport-title {
+    font-size: 22px;
+    padding-bottom: 4px;
+  }
+
+  .main-content h2 {
+    font-size: 26px;
+  }
+
+  .welcome-msg {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .matches-row {
+    gap: 12px;
+  }
+
+  .match-card {
+    padding: 15px;
+    min-height: 180px;
+  }
+
+  .teams {
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .score-date,
+  .match-date {
+    font-size: 12px;
+  }
+
+  .winner {
+    font-size: 14px;
+  }
+
+  .sport-title {
+    font-size: 20px;
+  }
+
+  .main-content h2 {
+    font-size: 24px;
+  }
+
+  .welcome-msg {
+    font-size: 15px;
+    margin-bottom: 15px;
+  }
+}

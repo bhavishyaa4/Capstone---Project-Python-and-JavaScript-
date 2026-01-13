@@ -1,0 +1,78 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+{% block title %}Update My Matches{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/match_management.css' %}">
+{% endblock %}
+
+{% block body %}
+    <h2>My Matches</h2>
+
+    {% if matches %}
+        {% regroup matches by sport as sport_list %}
+
+        {% for sport_group in sport_list %}
+            {% if sport_group.grouper == "Other" %}
+                {% regroup sport_group.list by custom_sport as other_list %}
+                {% for other_group in other_list %}
+                    <h3 class="sport-title">{{ other_group.grouper }}</h3>
+                    <div class="matches-row">
+                        {% for match in other_group.list %}
+                            <div class="match-card other-bg">
+                                <div class="teams">
+                                    <span class="team">{{ match.team_a }}</span>
+                                    <span class="vs">vs</span>
+                                    <span class="team">{{ match.team_b }}</span>
+                                </div>
+                                <div class="score-date">
+                                    Score: {% if match.score_a_text %}{{ match.score_a_text }}{% else %}N/A{% endif %} - {% if match.score_b_text %}{{ match.score_b_text }}{% else %}N/A{% endif %}
+                                </div>
+                                <div class="match-date">
+                                    Date: {{ match.match_date }}
+                                </div>
+                                <div class="actions">
+                                    <a class="update-btn" href="{% url 'update_score' match.id %}">Update Score</a>
+                                    <a class="delete-btn" href="{% url 'delete_match' match.id %}" onclick="return confirm('Are you sure you want to delete this match?');">Delete Match</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <h3 class="sport-title">{{ sport_group.grouper }}</h3>
+                <div class="matches-row">
+                    {% for match in sport_group.list %}
+                        <div class="match-card 
+                            {% if match.sport == 'Football' %}football-bg
+                            {% elif match.sport == 'Basketball' %}basketball-bg
+                            {% elif match.sport == 'Cricket' %}cricket-bg
+                            {% endif %}">
+                            
+                            <div class="teams">
+                                <span class="team">{{ match.team_a }}</span>
+                                <span class="vs">vs</span>
+                                <span class="team">{{ match.team_b }}</span>
+                            </div>
+                            
+                            <div class="score-date">
+                                Score: {% if match.score_a_text %}{{ match.score_a_text }}{% else %}N/A{% endif %} - {% if match.score_b_text %}{{ match.score_b_text }}{% else %}N/A{% endif %}
+                            </div>
+                            
+                            <div class="match-date">
+                                Date: {{ match.match_date }}
+                            </div>
+
+                            <div class="actions">
+                                <a class="update-btn" href="{% url 'update_score' match.id %}">Update Score</a>
+                                <a class="delete-btn" href="{% url 'delete_match' match.id %}" onclick="return confirm('Are you sure you want to delete this match?');">Delete Match</a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% else %}
+        <p class="no-match">You haven’t created any matches yet.</p>
+    {% endif %}
+{% endblock %}

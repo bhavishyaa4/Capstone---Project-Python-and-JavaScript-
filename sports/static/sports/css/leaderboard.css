@@ -1,0 +1,131 @@
+.main-content {
+  background: linear-gradient(180deg, #1e293b, #0f172a);
+  min-height: 100vh;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: #f1f5f9;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: auto;
+}
+
+h2 {
+  width: 100%;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 40px;
+}
+
+.sport-header {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  display: inline-block;
+  color: #fff;
+}
+
+.sport-header.Football {
+  background-color: #16a34a;
+}
+.sport-header.Basketball {
+  background-color: #f97316;
+}
+.sport-header.Cricket {
+  background-color: #2563eb;
+}
+.sport-header.Other {
+  background-color: #6b7280;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  display: block;
+  -webkit-overflow-scrolling: touch;
+  flex-grow: 1;
+}
+
+table {
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  table-layout: auto;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+th,
+td {
+  padding: 12px 15px;
+  text-align: center;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+th {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+td {
+  background: #f8fafc;
+}
+
+tr:nth-child(even) td {
+  background: #e2e8f0;
+}
+
+tr:hover td {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+@media screen and (max-width: 768px) {
+  .main-content {
+    padding: 10px;
+  }
+
+  h2 {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #1e293b;
+    padding: 10px 0;
+    text-align: center;
+    z-index: 100;
+    margin-bottom: 20px;
+    border-radius: 0;
+  }
+
+  .sport-header {
+    font-size: 18px;
+    padding: 6px 10px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  table {
+    min-width: 500px;
+  }
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}

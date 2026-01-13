@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sports Match Organizer{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'sports/css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'sports/css/font.css' %}">
+    {% block css %}{% endblock %}
+</head>
+<body>
+
+<div class="hamburger" onclick="toggleSidebar()">☰</div>
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <a href="{% url 'index' %}" class="dashboard-link">Dashboard</a>
+            <span class="close-btn" onclick="toggleSidebar()">✕</span>
+        </div>
+
+        <ul class="sidebar-menu">
+
+            {% if user.is_authenticated %}
+                <li class="profile-section">
+                    {% if user.profile.profile_picture %}
+                        <img
+                            src="{{ user.profile.profile_picture.url }}"
+                            alt="{{ user.username }}"
+                            class="profile-pic">
+                    {% endif %}
+                </li>
+            {% endif %}
+
+            <li><a href="{% url 'index' %}">Match List</a></li>
+            <li><a href="{% url 'leaderboard' %}">Leaderboard</a></li>
+
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'create_match' %}">Create Match</a></li>
+                <li><a href="{% url 'edit_match' %}">Update My Matches</a></li>
+                <li><a href="{% url 'update_profile' %}">Update Profile</a></li>
+                <li>
+                    <a href="{% url 'logout' %}" onclick="return confirm('Are you sure you want to logout?');">
+                        Logout
+                    </a>
+                </li>
+            {% else %}
+                <li><a href="{% url 'access_denied' %}">Create Match</a></li>
+                <li><a href="{% url 'access_denied' %}">Update Profile</a></li>
+                <li class="logout-btn">
+                    <a href="{% url 'access_denied' %}">Logout</a>
+                </li>
+            {% endif %}
+
+        </ul>
+
+    </aside>
+
+    <main class="main-content">
+        {% block body %}{% endblock %}
+    </main>
+
+</div>
+
+<script>
+function toggleSidebar() {
+    document.querySelector('.sidebar').classList.toggle('active');
+    document.querySelector('.overlay').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+{% block title %}Create Match{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/create_match.css' %}">
+{% endblock %}
+{% block body %}
+<h2>Create Match</h2>
+
+{% if message %}
+    <p style="color:red;">{{ message }}</p>
+{% endif %}
+
+<form method="POST" class="form-card">
+    {% csrf_token %}
+    <label>Sport</label>
+    <select name="sport">
+        <option value="Football">Football</option>
+        <option value="Basketball">Basketball</option>
+        <option value="Cricket">Cricket</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Custom Sport (if Other)</label>
+    <input type="text" name="custom_sport">
+
+    <label>Team A</label>
+    <input type="text" name="team_a">
+
+    <label>Team B</label>
+    <input type="text" name="team_b">
+
+    <label>Match Date</label>
+    <input type="date" name="match_date">
+
+    <button type="submit">Add Match</button>
+</form>
+{% endblock %}

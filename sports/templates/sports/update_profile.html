@@ -1,0 +1,38 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+
+{% block title %}Update Profile{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/update_profile.css' %}">
+{% endblock %}
+
+{% block body %}
+    <h2>Update Profile</h2>
+
+    {% if message %}
+        <p class="success-msg">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label>Username:</label>
+        <input type="text" name="username" value="{{ user.username }}" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ user.email }}" required>
+
+        <label>Profile Picture:</label>
+        <input type="file" name="profile_picture">
+
+        {% if user.profile.profile_picture %}
+            <p>Current Picture:</p>
+            <div class="image-container">
+                <img src="{{ user.profile.profile_picture.url }}" alt="Profile Picture">
+            </div>
+        {% endif %}
+
+        <button type="submit">Update Profile</button>
+    </form>
+{% endblock %}

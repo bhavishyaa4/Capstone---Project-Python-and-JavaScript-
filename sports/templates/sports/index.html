@@ -1,0 +1,97 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+{% block title %}Match List{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/index.css' %}">
+{% endblock %}
+
+{% block body %}
+<h2>Match List</h2>
+
+{% if user.is_authenticated %}
+    <p class="welcome-msg">Welcome, {{ user.username }}!</p>
+{% endif %}
+
+{% regroup matches by sport as sport_list %}
+
+{% for sport_group in sport_list %}
+
+    {% if sport_group.grouper == "Other" %}
+        {% regroup sport_group.list by custom_sport as other_list %}
+        {% for other_group in other_list %}
+            <h3 class="sport-title">{{ other_group.grouper }}</h3>
+            <div class="matches-row">
+                {% for match in other_group.list %}
+                    <div class="match-card other-bg">
+                        <div class="teams">
+                            <span class="team">{{ match.team_a }}</span>
+                            <span class="vs">vs</span>
+                            <span class="team">{{ match.team_b }}</span>
+                        </div>
+                        <div class="score-date">
+                            Score: {% if match.score_a_text %}{{ match.score_a_text }}{% else %}N/A{% endif %} - {% if match.score_b_text %}{{ match.score_b_text }}{% else %}N/A{% endif %}
+                        </div>
+                        <div class="match-date">
+                            Date: {{ match.match_date }}
+                        </div>
+                        <div class="winner">
+                            {% if match.score_a_text and match.score_b_text %}
+                                {% if match.score_a_text|add:'0' > match.score_b_text|add:'0' %}
+                                    {{ match.team_a }} WON !!!
+                                {% elif match.score_b_text|add:'0' > match.score_a_text|add:'0' %}
+                                    {{ match.team_b }} WON !!!
+                                {% else %}
+                                    Tie
+                                {% endif %}
+                            {% else %}
+                                Not Played
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <h3 class="sport-title">{{ sport_group.grouper }}</h3>
+        <div class="matches-row">
+            {% for match in sport_group.list %}
+                <div class="match-card 
+                    {% if match.sport == 'Football' %}football-bg
+                    {% elif match.sport == 'Basketball' %}basketball-bg
+                    {% elif match.sport == 'Cricket' %}cricket-bg
+                    {% endif %}">
+                    
+                    <div class="teams">
+                        <span class="team">{{ match.team_a }}</span>
+                        <span class="vs">vs</span>
+                        <span class="team">{{ match.team_b }}</span>
+                    </div>
+                    <div class="score-date">
+                        Score: {% if match.score_a_text %}{{ match.score_a_text }}{% else %}N/A{% endif %} - {% if match.score_b_text %}{{ match.score_b_text }}{% else %}N/A{% endif %}
+                    </div>
+                    <div class="match-date">
+                        Date: {{ match.match_date }}
+                    </div>
+                    <div class="winner">
+                        {% if match.score_a_text and match.score_b_text %}
+                            {% if match.score_a_text|add:'0' > match.score_b_text|add:'0' %}
+                                {{ match.team_a }} WON !!!
+                            {% elif match.score_b_text|add:'0' > match.score_a_text|add:'0' %}
+                                {{ match.team_b }} WON !!!
+                            {% else %}
+                                Tie
+                            {% endif %}
+                        {% else %}
+                            Not Played
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% empty %}
+    <p class="no-match">No matches yet.</p>
+{% endfor %}
+{% endblock %}

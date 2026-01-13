@@ -1,0 +1,19 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block head %}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/leaderboard.css' %}">
+{% endblock %}
+
+{% block body %}
+<h2>Leaderboards</h2>
+<div id="leaderboards"></div>
+
+<script src="{% static 'sports/js/stats.js' %}"></script>
+{% endblock %}

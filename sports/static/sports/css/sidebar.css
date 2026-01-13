@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  padding: 20px 15px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-size: 18px;
+  color: #e5e7eb;
+}
+
+.close-btn {
+  display: none; /* hidden on desktop */
+  cursor: pointer;
+  font-size: 20px;
+  color: #e5e7eb;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #38bdf8;
+}
+
+.profile-section {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-pic {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto;
+  border: 3px solid #38bdf8;
+}
+
+.sidebar-menu {
+  list-style: none;
+}
+
+.sidebar-menu li {
+  margin-bottom: 12px;
+}
+
+.sidebar-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #e5e7eb;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar-menu a:hover {
+  background: #38bdf8;
+  color: #020617;
+  transform: scale(1.05);
+}
+
+.logout-btn a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #e5e7eb;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.logout-btn a:hover {
+  background: #dc2626;
+  color: white;
+  transform: scale(1.05);
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  background: #f8fafc;
+}
+
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 1400;
+  background: #020617;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1300;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .close-btn {
+    display: inline-block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 240px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    transform: translateY(-150%);
+    opacity: 0;
+    padding: 15px;
+    z-index: 1500;
+  }
+
+  .sidebar.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .overlay.active {
+    display: block;
+  }
+}

@@ -1,0 +1,10 @@
+{% extends "sports/layout.html" %}
+{% load static %}
+{% block title %}Access Denied{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'sports/css/access_denied.css' %}">
+{% endblock %}
+{% block body %}
+<h2 class="access-denied-title">Access Denied</h2>
+<p class="access-denied-message">You must be logged in to access this feature. Please <a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Register</a>.</p>
+{% endblock %}
